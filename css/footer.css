@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Footer and the motion switch
+   ========================================================================== */
+.site-footer {
+  margin-top: var(--sp-8);
+  border-top: 1.5px solid var(--ink);
+  background: var(--bg);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4) var(--sp-6);
+  padding-block: var(--sp-6) calc(var(--sp-6) + env(safe-area-inset-bottom, 0px));
+}
+
+.site-footer__note {
+  flex: 1 1 32ch;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 700 var(--fs-sm) / 1 var(--font-body);
+  cursor: pointer;
+}
+
+.switch__track {
+  position: relative;
+  width: 40px;
+  height: 22px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.switch__track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--ink-soft);
+  transition: transform 0.15s ease;
+}
+
+.switch[aria-pressed="true"] .switch__track {
+  background: var(--pen);
+  border-color: var(--pen);
+}
+
+.switch[aria-pressed="true"] .switch__track::after {
+  background: var(--on-pen);
+  transform: translateX(18px);
+}
+
+/* ==========================================================================
+   Toast in the corner, with a small mascot
+   ========================================================================== */
+.toast {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  max-width: min(420px, calc(100vw - 32px));
+  padding: var(--sp-2) var(--sp-4) var(--sp-2) var(--sp-2);
+  border-radius: var(--radius-control);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.toast.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.toast__mascot {
+  width: 40px;
+  flex: none;
+}

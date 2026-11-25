@@ -1,0 +1,262 @@
+<title>John Atanasov School Ideas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Every school-related project idea for the John Atanasov IT tournament, with filters, a risk matrix, the rules and a countdown to registration.">
+<script>
+  /* Apply the saved theme and motion choice before the first paint, so the page doesn't flash. */
+  (function () {
+    var root = document.documentElement;
+    root.lang = 'en';
+    try {
+      var saved = JSON.parse(localStorage.getItem('school-ideas:prefs') || '{}');
+      if (saved.theme === 'light' || saved.theme === 'dark') root.setAttribute('data-theme', saved.theme);
+      if (saved.motion === 'reduce') root.setAttribute('data-motion', 'reduce');
+    } catch (error) {
+      /* Storage is blocked: follow the system settings. */
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500..700&family=Sofia+Sans+Extra+Condensed:wght@600..900&family=Sofia+Sans+Semi+Condensed:wght@400..700&family=Sofia+Sans:wght@300..800&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/chrome.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/explorer.css">
+<link rel="stylesheet" href="css/list.css">
+<link rel="stylesheet" href="css/detail.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/timeline.css">
+<link rel="stylesheet" href="css/compare.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/mascot.css">
+
+<a class="skip-link" href="#ideas" data-scroll>Skip to the ideas</a>
+
+<!-- Sticky header: wordmark, section links, theme switch and the shortlist. -->
+<header class="site-header">
+  <div class="wrap site-header__inner">
+    <a class="wordmark" href="#hero" data-scroll>
+      <span class="wordmark__name">School ideas</span>
+      <span class="wordmark__sub">John Atanasov 2026</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#ideas" data-scroll>Ideas</a>
+      <a href="#matrix" data-scroll>Risk matrix</a>
+      <a href="#scoring" data-scroll>Scoring</a>
+      <a href="#timeline" data-scroll>Timeline</a>
+      <a href="#rules" data-scroll>Rules</a>
+    </nav>
+    <div class="site-header__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle><span class="theme-toggle__icon"></span><span class="theme-toggle__text">Auto</span></button>
+      <a class="btn btn--primary btn--small shortlist-link" id="shortlist-link" href="#compare" data-scroll>Shortlist <span class="shortlist-link__count" id="shortlist-count">0</span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu-sheet">Menu</button>
+    </div>
+  </div>
+</header>
+
+<!-- Phone menu: a bottom sheet within thumb reach. -->
+<dialog class="menu-sheet" id="menu-sheet" aria-labelledby="menu-title">
+  <div class="menu-sheet__inner">
+    <div class="menu-sheet__top">
+      <p class="menu-sheet__title" id="menu-title">Go to</p>
+      <button class="icon-btn" id="menu-close" type="button" aria-label="Close the menu"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <nav class="menu-sheet__nav" aria-label="Sections">
+      <a href="#ideas" data-scroll>Ideas</a>
+      <a href="#matrix" data-scroll>Risk matrix</a>
+      <a href="#scoring" data-scroll>Scoring</a>
+      <a href="#timeline" data-scroll>Timeline</a>
+      <a href="#rules" data-scroll>Rules</a>
+      <a href="#compare" data-scroll>Shortlist</a>
+    </nav>
+    <button class="theme-toggle theme-toggle--wide" type="button" data-theme-toggle><span class="theme-toggle__icon"></span><span class="theme-toggle__text">Auto</span></button>
+  </div>
+</dialog>
+
+<main id="main">
+  <!-- Hero: the promise, the mascot and my current top three. -->
+  <section class="hero" id="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__grid">
+      <p class="hero__margin" aria-hidden="true"><span id="hero-days">&nbsp;</span><span>draft, not final</span></p>
+      <div class="hero__copy">
+        <h1 class="hero__title" id="hero-title">Nineteen school ideas. One goes to Sofia.</h1>
+        <p class="hero__lead">Every school-related idea from our brainstorm for the John Atanasov tournament, with what to build first, what to show the jury and what could go wrong. Registration closes on 29 November at 23:59.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#ideas" data-scroll>Browse the ideas</a>
+          <a class="btn btn--secondary" href="#matrix" data-scroll>See the risk matrix</a>
+          <a class="text-link" href="https://www.mon.bg/nfs/2026/10/26regl-ns_netit_29102026.pdf" target="_blank" rel="noopener">Official rules (PDF)</a>
+        </div>
+      </div>
+      <figure class="hero__mascot">
+        <div class="hero__mascot-art" id="hero-mascot"></div>
+        <figcaption class="speech">I’m <span lang="bg">Тебо</span>. Star the ideas you like and I’ll line them up at the bottom.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap">
+      <section class="report" aria-labelledby="top-title">
+        <div class="report__head">
+          <h2 class="report__title" id="top-title">My top three right now</h2>
+          <p class="report__note">Estimates, not measurements. <span lang="bg">Ритъм</span> stays the overall pick if the school link doesn’t matter.</p>
+        </div>
+        <div class="report__body" id="top-picks"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- How to use the page, as three real steps. -->
+  <section class="band" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 class="band__title" id="how-title">How do we choose?</h2>
+      <ol class="steps">
+        <li><span class="steps__num" aria-hidden="true">1</span><div><h3>Filter by what matters</h3><p>Theme, school link and how much risk you can take. You end up with a short list.</p></div></li>
+        <li><span class="steps__num" aria-hidden="true">2</span><div><h3>Star two or three</h3><p>Starred ideas line up side by side at the bottom of the page.</p></div></li>
+        <li><span class="steps__num" aria-hidden="true">3</span><div><h3>Run the spike test</h3><p>Each idea names the one thing to test first. If it works, register.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Explorer: filters, the ranked list and the full write-up. -->
+  <section class="band explorer" id="ideas" aria-labelledby="ideas-title">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 class="band__title" id="ideas-title">Which idea fits us?</h2>
+        <p class="band__lead">All 19 ideas with any link to school, ranked by how I’d bet on them. Pick one to read its full plan.</p>
+      </div>
+      <form class="filters" id="filters" role="search" aria-label="Filter the ideas">
+        <div class="filters__row">
+          <label class="search" for="search">
+            <span class="sr-only">Search the ideas</span>
+            <svg class="icon search__icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+            <input id="search" type="search" placeholder="Search, e.g. crypto, reading, C++" autocomplete="off">
+          </label>
+          <label class="select" for="sort">
+            <span class="select__label">Sort by</span>
+            <select id="sort">
+              <option value="rank">My ranking</option>
+              <option value="ceiling">Highest jury ceiling</option>
+              <option value="risk">Lowest build risk</option>
+              <option value="name">Name</option>
+            </select>
+          </label>
+        </div>
+        <div class="chips" id="theme-chips" role="group" aria-label="Themes"></div>
+        <div class="filters__row filters__row--toggles">
+          <fieldset class="segmented">
+            <legend class="segmented__legend">Build risk</legend>
+            <input type="radio" name="max-risk" id="risk-any" value="0" checked><label for="risk-any">Any</label>
+            <input type="radio" name="max-risk" id="risk-low" value="2"><label for="risk-low">Up to low–medium</label>
+            <input type="radio" name="max-risk" id="risk-medium" value="3"><label for="risk-medium">Up to medium</label>
+          </fieldset>
+          <label class="check" for="direct-only"><input type="checkbox" id="direct-only"><span>Direct school link</span></label>
+          <label class="check" for="hide-crowded"><input type="checkbox" id="hide-crowded"><span>Hide crowded topics</span></label>
+          <label class="check" for="shortlist-only"><input type="checkbox" id="shortlist-only"><span>Shortlist only</span></label>
+        </div>
+        <div class="filters__status">
+          <p class="filters__count" id="result-count" aria-live="polite">Showing all 19 ideas</p>
+          <button class="text-btn" type="button" id="clear-filters" hidden>Clear filters</button>
+        </div>
+      </form>
+      <div class="explorer__layout">
+        <div class="explorer__list" id="idea-list"></div>
+        <div class="explorer__panel" id="idea-panel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Risk matrix: jury ceiling against build risk. -->
+  <section class="band" id="matrix" aria-labelledby="matrix-title">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 class="band__title" id="matrix-title">Which ones are worth the risk?</h2>
+        <p class="band__lead">My estimates, not measurements. Higher rows could score more with the jury; columns further right have more that can go wrong in ten days. Ideas your filters hide are faded.</p>
+      </div>
+      <p class="matrix-hint" aria-hidden="true">Swipe the table sideways for the riskier ideas.</p>
+      <div class="matrix-wrap" id="matrix-grid" tabindex="0" role="region" aria-label="Risk matrix, scrolls sideways on small screens"></div>
+    </div>
+  </section>
+
+  <!-- Scoring: the 100 points, drawn to scale. -->
+  <section class="band" id="scoring" aria-labelledby="scoring-title">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 class="band__title" id="scoring-title">What does the jury score?</h2>
+        <p class="band__lead">Software applications are scored out of 100. Implementation carries the most points, so a polished, working version beats one more feature.</p>
+      </div>
+      <div class="scorebar" id="scorebar" role="img"></div>
+      <div class="score-grid" id="score-grid"></div>
+    </div>
+  </section>
+
+  <!-- Timeline and countdown to registration. -->
+  <section class="band" id="timeline" aria-labelledby="timeline-title">
+    <div class="wrap">
+      <div class="band__head band__head--split">
+        <div>
+          <h2 class="band__title" id="timeline-title">How much time is left?</h2>
+          <p class="band__lead">Official dates are in red. The rest is the plan I’d follow.</p>
+        </div>
+        <div class="countdown">
+          <div class="countdown__mascot" id="countdown-mascot"></div>
+          <p class="countdown__text"><strong class="countdown__big" id="countdown">&nbsp;</strong><span>until registration closes on Sunday 29 November at 23:59</span></p>
+        </div>
+      </div>
+      <div class="timeline" id="timeline-grid"></div>
+    </div>
+  </section>
+
+  <!-- Rules people ask about, as questions. -->
+  <section class="band" id="rules" aria-labelledby="rules-title">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 class="band__title" id="rules-title">What do the rules say?</h2>
+        <p class="band__lead">The questions that decide what you can build. Check the <a class="text-link" href="https://www.mon.bg/nfs/2026/10/26regl-ns_netit_29102026.pdf" target="_blank" rel="noopener">official rules</a> before you register.</p>
+      </div>
+      <div class="faq" id="faq"></div>
+    </div>
+  </section>
+
+  <!-- Shortlist comparison and the final call to action. -->
+  <section class="band compare-band" id="compare" aria-labelledby="compare-title">
+    <div class="wrap">
+      <div class="band__head">
+        <h2 class="band__title" id="compare-title">Which one, then?</h2>
+        <p class="band__lead">Your starred ideas, side by side.</p>
+      </div>
+      <div id="compare-box"></div>
+      <div class="cta">
+        <div class="cta__mascot" id="cta-mascot"></div>
+        <div class="cta__copy">
+          <p class="cta__title">Choose by Thursday, register by Sunday.</p>
+          <p class="cta__text">The registration form is on the tournament page. Fill it in Bulgarian, with every name spelled as it should appear on the certificates.</p>
+        </div>
+        <div class="cta__actions">
+          <a class="btn btn--primary" href="https://122ou.com/natsionalen-esenen-turnir-po-informatsionni-tehnologii-dzhon-atanasov-2026-g/" target="_blank" rel="noopener">Open the tournament page</a>
+          <a class="btn btn--secondary" href="#ideas" data-scroll>Back to the ideas</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__inner">
+    <p class="site-footer__note">A temporary board for choosing a project. Ratings are estimates from our brainstorm, not measurements. Updated 25 November 2026.</p>
+    <ul class="site-footer__links">
+      <li><a class="text-link" href="https://www.mon.bg/nfs/2026/10/26regl-ns_netit_29102026.pdf" target="_blank" rel="noopener">Official rules (PDF)</a></li>
+      <li><a class="text-link" href="https://122ou.com/natsionalen-esenen-turnir-po-informatsionni-tehnologii-dzhon-atanasov-2026-g/" target="_blank" rel="noopener">Tournament page</a></li>
+    </ul>
+    <button class="switch" type="button" id="motion-toggle" aria-pressed="false"><span class="switch__track" aria-hidden="true"></span><span>Reduce motion</span></button>
+  </div>
+</footer>
+
+<!-- Phone view of one idea. -->
+<dialog class="idea-dialog" id="idea-dialog" aria-labelledby="dialog-title">
+  <div class="idea-dialog__bar">
+    <button class="btn btn--secondary btn--small" type="button" id="idea-dialog-close"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>Close</button>
+  </div>
+  <div class="idea-dialog__body" id="idea-dialog-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/main.js"></script>

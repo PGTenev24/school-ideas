@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Hero: a margin with handwritten notes, the headline, the mascot
+   ========================================================================== */
+.hero {
+  padding-block: var(--sp-7) 0;
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) minmax(0, 280px);
+  gap: var(--sp-5) var(--sp-6);
+  align-items: start;
+}
+
+/* The exercise book's red margin, holding pen notes. */
+.hero__margin {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-2);
+  align-self: stretch;
+  margin: 0;
+  padding: var(--sp-2) var(--sp-4) 0 0;
+  border-right: 2px solid var(--margin-rule);
+  color: var(--pen);
+  font: 700 1.45rem / 1.05 var(--font-hand);
+  text-align: right;
+}
+
+.hero__title {
+  margin: 0;
+  max-width: 11ch;
+  font: 850 var(--fs-hero) / 0.88 var(--font-display);
+  letter-spacing: -0.012em;
+}
+
+.hero__lead {
+  max-width: 56ch;
+  margin: var(--sp-5) 0 0;
+  font-size: var(--fs-md);
+  color: var(--ink-soft);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-4);
+  margin-top: var(--sp-6);
+}
+
+.hero__mascot {
+  display: grid;
+  justify-items: start;
+  gap: var(--sp-3);
+  margin: var(--sp-6) 0 0;
+}
+
+.hero__mascot-art {
+  width: 170px;
+}
+
+/* Speech bubble written in pen, with a tail pointing up at the mascot. */
+.speech {
+  position: relative;
+  max-width: 250px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--surface);
+  font: 700 1.4rem / 1.1 var(--font-hand);
+}
+
+.speech::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 44px;
+  width: 16px;
+  height: 16px;
+  border-top: 2px solid var(--ink);
+  border-left: 2px solid var(--ink);
+  background: var(--surface);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 1099px) {
+  .hero__grid {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+
+  .hero__mascot {
+    grid-column: 2;
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: center;
+    margin-top: 0;
+  }
+
+  .hero__mascot-art {
+    width: 120px;
+  }
+
+  .speech::before {
+    top: 24px;
+    left: -10px;
+    transform: rotate(-45deg);
+  }
+}
+
+@media (max-width: 599px) {
+  .hero {
+    padding-top: var(--sp-5);
+  }
+
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__margin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-2) var(--sp-4);
+    padding: 0 0 var(--sp-2);
+    border-right: 0;
+    border-bottom: 2px solid var(--margin-rule);
+    text-align: left;
+  }
+
+  .hero__mascot {
+    grid-column: 1;
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+
+  .hero__mascot-art {
+    width: 96px;
+  }
+}
+
+/* ==========================================================================
+   My top three, set like a report card
+   ========================================================================== */
+.report {
+  margin-top: var(--sp-7);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sheet);
+  background: var(--surface);
+  box-shadow: var(--shadow-sheet);
+}
+
+.report__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-5);
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.report__title {
+  margin: 0;
+  font: 800 var(--fs-lg) / 1 var(--font-display);
+}
+
+.report__note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.report__table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.report__table th,
+.report__table td {
+  padding: var(--sp-3) var(--sp-4);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.report__table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.report__table thead th {
+  padding-block: var(--sp-2);
+  color: var(--ink-soft);
+  font: 700 var(--fs-xs) / 1.2 var(--font-data);
+}
+
+.report__rank {
+  width: 56px;
+}
+
+.report__idea {
+  min-width: 0;
+  font-weight: 400;
+}
+
+.report__name {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 850 1.9rem / 1 var(--font-display);
+  text-align: left;
+  text-decoration: underline 2px transparent;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.report__name:hover {
+  text-decoration-color: var(--pen);
+}
+
+.report__pitch {
+  display: block;
+  margin-top: var(--sp-1);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.report__why {
+  max-width: 38ch;
+  font-size: var(--fs-sm);
+}
+
+.report__meters {
+  width: 150px;
+}
+
+.report__meters .meter {
+  display: flex;
+}
+
+/* On phones each row becomes a small stacked card inside the report. */
+@media (max-width: 759px) {
+  .report__table thead {
+    display: none;
+  }
+
+  .report__table tr {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr);
+    gap: var(--sp-2) var(--sp-3);
+    padding: var(--sp-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .report__table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .report__table th,
+  .report__table td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .report__rank {
+    grid-row: span 3;
+    width: auto;
+  }
+
+  .report__meters {
+    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+  }
+}

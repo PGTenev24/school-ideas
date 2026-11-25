@@ -1,0 +1,277 @@
+/* ==========================================================================
+   Risk matrix: ceiling rows against risk columns
+   ========================================================================== */
+/* Containment keeps the wide table from widening the phone's layout
+   viewport; without it mobile Chrome zooms the whole page out. */
+.matrix-wrap {
+  overflow-x: auto;
+  contain: inline-size layout paint;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sheet);
+  background: var(--surface);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* Pen note that only phones need: the table scrolls inside its box. */
+.matrix-hint {
+  display: none;
+  margin: 0 0 var(--sp-2);
+  color: var(--pen);
+  font: 700 1.3rem / 1.1 var(--font-hand);
+}
+
+@media (max-width: 799px) {
+  .matrix-hint {
+    display: block;
+  }
+}
+
+.matrix {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.matrix th,
+.matrix td {
+  padding: var(--sp-3);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  text-align: left;
+}
+
+.matrix tr > :last-child {
+  border-right: 0;
+}
+
+.matrix tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.matrix thead th,
+.matrix tbody th {
+  color: var(--ink-soft);
+  font: 700 var(--fs-sm) / 1.2 var(--font-data);
+}
+
+.matrix thead th {
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.matrix tbody th {
+  width: 132px;
+  border-right: 1.5px solid var(--ink);
+}
+
+.matrix__corner {
+  width: 132px;
+  border-right: 1.5px solid var(--ink) !important;
+}
+
+/* The sweet spot is highlighted, with a pen note in its corner. */
+.matrix td.is-sweet {
+  background: color-mix(in srgb, var(--marker) 60%, var(--surface));
+}
+
+.hand-note {
+  display: block;
+  margin-bottom: var(--sp-2);
+  color: var(--pen);
+  font: 700 1.35rem / 1.05 var(--font-hand);
+}
+
+.matrix__cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-height: 48px;
+}
+
+.mchip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.mchip:hover {
+  background: var(--surface-alt);
+}
+
+.mchip__rank {
+  color: var(--pen);
+  font: 800 1.2rem / 1 var(--font-hand);
+}
+
+.mchip__name {
+  font: 800 1.25rem / 1 var(--font-display);
+}
+
+.mchip__star {
+  display: none;
+  color: var(--pen);
+}
+
+.mchip__star .icon--star {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.mchip.is-starred {
+  border-color: var(--pen);
+}
+
+.mchip.is-starred .mchip__star {
+  display: inline-flex;
+}
+
+.mchip.is-muted {
+  opacity: 0.35;
+  border-style: dashed;
+}
+
+/* ==========================================================================
+   Scoring bar drawn to scale, and what earns each part
+   ========================================================================== */
+.scorebar {
+  display: flex;
+  height: 72px;
+  overflow: hidden;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sheet);
+}
+
+.scorebar__seg {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--on-seg);
+}
+
+.scorebar__seg + .scorebar__seg {
+  border-left: 2px solid var(--surface);
+}
+
+.scorebar__seg--1 { background: var(--seg-1); }
+.scorebar__seg--2 { background: var(--seg-2); }
+.scorebar__seg--3 { background: var(--seg-3); }
+.scorebar__seg--4 { background: var(--seg-4); }
+
+.scorebar__name {
+  overflow: hidden;
+  font: 700 var(--fs-sm) / 1.1 var(--font-data);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.scorebar__pts {
+  font: 850 2.2rem / 0.85 var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sp-5);
+  margin-top: var(--sp-5);
+}
+
+.score__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+  font: 850 1.75rem / 1 var(--font-display);
+}
+
+.score__pts {
+  color: var(--ink-soft);
+  font: 700 var(--fs-sm) / 1 var(--font-data);
+}
+
+.score__key {
+  width: 14px;
+  height: 14px;
+  align-self: center;
+}
+
+.score__key--1 { background: var(--seg-1); }
+.score__key--2 { background: var(--seg-2); }
+.score__key--3 { background: var(--seg-3); }
+.score__key--4 { background: var(--seg-4); }
+
+.score .bullets {
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 959px) {
+  .score-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 559px) {
+  .scorebar__name {
+    display: none;
+  }
+
+  .score-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   How do we choose: three numbered steps
+   ========================================================================== */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-6);
+  margin: var(--sp-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+.steps__num {
+  font: 850 4rem / 0.8 var(--font-display);
+  color: var(--pen);
+}
+
+.steps h3 {
+  margin: 0;
+  font: 800 var(--fs-md) / 1.2 var(--font-body);
+}
+
+.steps p {
+  margin: var(--sp-1) 0 0;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 767px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-5);
+  }
+}

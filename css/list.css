@@ -1,0 +1,281 @@
+/* ==========================================================================
+   Idea rows: circled rank, name, pitch, ratings and a star
+   ========================================================================== */
+.idea-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1.5px solid var(--ink);
+}
+
+.idea-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--sp-1);
+  border-bottom: 1px solid var(--line);
+}
+
+.idea-row__main {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: var(--sp-3);
+  align-items: start;
+  width: 100%;
+  padding: var(--sp-3) var(--sp-2);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.idea-row__main:hover {
+  background: var(--surface-alt);
+}
+
+/* The chosen idea is highlighted with a marker, like a passage in a book. */
+.idea-row__main[aria-current="true"] {
+  background: var(--marker);
+  color: var(--on-marker);
+}
+
+.idea-row__text {
+  display: grid;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+
+.idea-row__name {
+  font: 850 1.65rem / 1 var(--font-display);
+}
+
+.idea-row__pitch {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.idea-row__main[aria-current="true"] .idea-row__pitch {
+  color: inherit;
+}
+
+.idea-row__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-4);
+  margin-top: var(--sp-1);
+}
+
+/* ==========================================================================
+   Rank number circled in red pen
+   ========================================================================== */
+.rank {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 40px;
+}
+
+.rank__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.rank__num {
+  position: relative;
+  font: 800 1.35rem / 1 var(--font-hand);
+  color: var(--pen);
+  font-variant-numeric: tabular-nums;
+}
+
+.rank--lg {
+  width: 58px;
+  height: 48px;
+}
+
+.rank--lg .rank__num {
+  font-size: 1.7rem;
+}
+
+/* ==========================================================================
+   Ratings as notebook squares, and badges
+   ========================================================================== */
+.meter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.meter__label {
+  color: var(--ink-soft);
+  font: 700 var(--fs-xs) / 1 var(--font-data);
+}
+
+[aria-current="true"] .meter__label {
+  color: inherit;
+}
+
+.meter__squares {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.meter__squares i {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid currentColor;
+  opacity: 0.45;
+}
+
+.meter__squares i.is-on {
+  background: currentColor;
+  opacity: 1;
+}
+
+.meter--risk[data-tone="good"] .meter__squares {
+  color: var(--good);
+}
+
+.meter--risk[data-tone="warn"] .meter__squares {
+  color: var(--warn);
+}
+
+.meter--risk[data-tone="bad"] .meter__squares {
+  color: var(--bad);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 var(--sp-2);
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  font: 700 var(--fs-xs) / 1 var(--font-data);
+}
+
+.badge--plain {
+  color: var(--ink-soft);
+}
+
+.badge--warn {
+  color: var(--warn);
+}
+
+.badge--bad {
+  color: var(--bad);
+}
+
+/* ==========================================================================
+   Shortlist star
+   ========================================================================== */
+.star {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-top: var(--sp-2);
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.star:hover {
+  background: var(--surface-alt);
+  color: var(--pen);
+}
+
+.star .icon--star {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.star[aria-pressed="true"] {
+  color: var(--pen);
+}
+
+.star[aria-pressed="true"] .icon--star {
+  fill: currentColor;
+  animation: star-pop 0.3s ease-out;
+}
+
+@keyframes star-pop {
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+/* Star with a text label, used in the write-up's header. */
+.star--text {
+  display: inline-flex;
+  gap: var(--sp-2);
+  width: auto;
+  height: 44px;
+  margin: 0;
+  padding: 0 var(--sp-4) 0 var(--sp-3);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font: 700 var(--fs-sm) / 1 var(--font-body);
+}
+
+.star--text .icon--star {
+  width: 22px;
+  height: 22px;
+}
+
+.star--text[aria-pressed="true"] {
+  border-color: var(--pen);
+  background: var(--pen);
+  color: var(--on-pen);
+}
+
+.star--text:hover {
+  color: var(--ink);
+}
+
+.star--text[aria-pressed="true"]:hover {
+  color: var(--on-pen);
+  background: color-mix(in srgb, var(--pen) 86%, var(--ink));
+}
+
+/* ==========================================================================
+   Empty state
+   ========================================================================== */
+.empty {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: var(--sp-5);
+  align-items: center;
+  padding: var(--sp-5);
+  border: 1.5px dashed var(--ink-soft);
+  border-radius: var(--radius-sheet);
+}
+
+.empty__title {
+  margin: 0;
+  font: 800 var(--fs-lg) / 1.05 var(--font-display);
+}
+
+.empty__text {
+  margin: var(--sp-2) 0 var(--sp-4);
+  color: var(--ink-soft);
+}

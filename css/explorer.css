@@ -1,0 +1,261 @@
+/* ==========================================================================
+   Filters: search, sort, theme chips, risk and toggles
+   ========================================================================== */
+.filters {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-4) var(--sp-5);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sheet);
+  background: var(--surface);
+}
+
+.filters__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-5);
+}
+
+.search {
+  position: relative;
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+}
+
+.search__icon {
+  position: absolute;
+  left: 12px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.search input,
+.select select {
+  min-height: 48px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 var(--fs-base) / 1.2 var(--font-body);
+}
+
+.search input {
+  width: 100%;
+  padding: 0 var(--sp-4) 0 42px;
+}
+
+.search input:hover,
+.select select:hover {
+  border-color: var(--ink-soft);
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.select__label,
+.segmented__legend {
+  color: var(--ink-soft);
+  font: 700 var(--fs-sm) / 1.2 var(--font-data);
+}
+
+.select select {
+  padding: 0 var(--sp-3);
+}
+
+/* Theme chips: pressed chips are filled with ink. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 700 var(--fs-sm) / 1 var(--font-body);
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.chip__count {
+  font: 700 var(--fs-xs) / 1 var(--font-data);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+/* Risk limit as joined radio buttons. */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.segmented__legend {
+  float: left;
+  margin-right: var(--sp-3);
+  padding: 0;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1.5px solid var(--line);
+  margin-left: -1.5px;
+  background: var(--bg);
+  font: 700 var(--fs-sm) / 1 var(--font-body);
+  cursor: pointer;
+}
+
+.segmented label:first-of-type {
+  border-radius: 6px 0 0 6px;
+  margin-left: 0;
+}
+
+.segmented label:last-of-type {
+  border-radius: 0 6px 6px 0;
+}
+
+.segmented input:checked + label {
+  position: relative;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.segmented input:focus-visible + label {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Checkboxes drawn as notebook squares with a pen tick. */
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.check input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.check input::after {
+  content: "";
+  width: 10px;
+  height: 5px;
+  border-left: 2.5px solid var(--pen);
+  border-bottom: 2.5px solid var(--pen);
+  transform: rotate(-45deg) translate(1px, -1px);
+  opacity: 0;
+}
+
+.check input:checked::after {
+  opacity: 1;
+}
+
+.filters__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+
+.filters__count {
+  margin: 0;
+  color: var(--ink-soft);
+  font: 700 var(--fs-sm) / 1.2 var(--font-data);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   List and panel layout
+   ========================================================================== */
+.explorer__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--sp-6);
+  align-items: start;
+  margin-top: var(--sp-5);
+}
+
+.explorer__panel {
+  position: sticky;
+  top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + var(--sp-4));
+  max-height: calc(100vh - var(--header-h) - var(--sp-6));
+  max-height: calc(100dvh - var(--header-h) - env(safe-area-inset-top, 0px) - var(--sp-6));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+
+@media (max-width: 1023px) {
+  .explorer__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explorer__panel {
+    display: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .filters {
+    padding: var(--sp-4);
+  }
+
+  .select {
+    flex: 1 1 100%;
+  }
+
+  .select select {
+    flex: 1;
+  }
+}

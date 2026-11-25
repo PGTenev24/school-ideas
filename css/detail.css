@@ -1,0 +1,292 @@
+/* ==========================================================================
+   The write-up "sheet": a page with a red margin and the rank in it
+   ========================================================================== */
+.sheet {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sheet);
+  background: var(--surface);
+  box-shadow: var(--shadow-sheet);
+}
+
+.sheet__margin {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--sp-5);
+  border-right: 2px solid var(--margin-rule);
+}
+
+.sheet__body {
+  display: grid;
+  gap: var(--sp-5);
+  min-width: 0;
+  padding: var(--sp-5) var(--sp-5) var(--sp-5) var(--sp-5);
+}
+
+.sheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3) var(--sp-4);
+}
+
+.sheet__titles {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.sheet__name {
+  margin: 0;
+  font: 850 clamp(2.5rem, 1.8rem + 2.2vw, 3.75rem) / 0.9 var(--font-display);
+}
+
+.sheet__pitch {
+  margin: var(--sp-2) 0 0;
+  max-width: 52ch;
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+
+.sheet__block p {
+  margin: 0;
+  max-width: 68ch;
+}
+
+.sheet__h {
+  margin: 0 0 var(--sp-2);
+  font: 800 var(--fs-base) / 1.2 var(--font-body);
+  color: var(--ink);
+}
+
+.sheet__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+
+/* Key facts as label and value pairs on an even grid. */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-4) var(--sp-5);
+  margin: 0;
+  padding: var(--sp-4) 0;
+  border-block: 1px solid var(--line);
+}
+
+.facts dt {
+  color: var(--ink-soft);
+  font: 700 var(--fs-xs) / 1.3 var(--font-data);
+}
+
+.facts dd {
+  margin: var(--sp-1) 0 0;
+  font: 500 var(--fs-sm) / 1.4 var(--font-data);
+}
+
+.facts__word {
+  margin-left: var(--sp-2);
+  font-weight: 700;
+}
+
+.facts .meter__label {
+  display: none;
+}
+
+/* Lists: plain bullets, and empty check boxes for the build plan. */
+.bullets {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+.bullets li::marker {
+  color: var(--pen);
+}
+
+.build {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-5);
+}
+
+.build__title {
+  margin: 0 0 var(--sp-2);
+  font: 700 1.5rem / 1 var(--font-hand);
+}
+
+.build__title--must {
+  color: var(--pen);
+}
+
+.checklist {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.checklist li::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  margin-top: 0.2em;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+}
+
+/* The jury moment, highlighted line by line like a marker pen. */
+.jury {
+  font-size: var(--fs-md);
+  line-height: 1.5;
+}
+
+.jury mark {
+  padding: 0.05em 0.25em;
+  background: var(--marker);
+  color: var(--on-marker);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* The one-day test, boxed in red pen. */
+.spike {
+  padding: var(--sp-4) var(--sp-5);
+  border: 2px dashed var(--pen);
+  border-radius: var(--radius-sheet);
+}
+
+.spike__h {
+  margin: 0 0 var(--sp-1);
+  color: var(--pen);
+  font: 700 1.5rem / 1 var(--font-hand);
+}
+
+.spike p {
+  margin: 0;
+}
+
+/* Previous and next idea. */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+}
+
+.pager__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 44px;
+  padding: 0 var(--sp-3);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--ink);
+  font: 800 1.3rem / 1 var(--font-display);
+  cursor: pointer;
+}
+
+.pager__btn:hover {
+  border-color: var(--ink);
+}
+
+.pager__btn--next {
+  margin-left: auto;
+}
+
+/* Narrow sheets (phones, or a narrow panel) stack everything. */
+@container (max-width: 640px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .build,
+  .sheet__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container (max-width: 440px) {
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Phone dialog for one idea
+   ========================================================================== */
+.idea-dialog {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.idea-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.idea-dialog::backdrop {
+  background: var(--scrim);
+}
+
+.idea-dialog__bar {
+  display: flex;
+  justify-content: flex-end;
+  padding-block: calc(var(--sp-2) + env(safe-area-inset-top, 0px)) var(--sp-2);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--bg);
+}
+
+.idea-dialog__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: var(--sp-4) calc(var(--sp-6) + env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.idea-dialog__body .sheet {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+@media (max-width: 599px) {
+  .sheet {
+    grid-template-columns: 52px minmax(0, 1fr);
+  }
+
+  .sheet__body {
+    padding: var(--sp-4);
+  }
+
+  .sheet .rank--lg {
+    width: 46px;
+    height: 40px;
+  }
+}
